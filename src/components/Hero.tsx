@@ -29,6 +29,9 @@ export default function Hero({ locale }: HeroProps) {
 
       <div className="relative container-narrow flex min-h-[100svh] flex-col justify-end px-5 pb-28 pt-36 sm:justify-center sm:pb-24 sm:pt-32 md:pb-20">
         <div className="max-w-3xl">
+          <p className="reveal mb-3 font-display text-lg font-semibold tracking-wide text-beige-soft sm:text-xl">
+            {dict.site.name}
+          </p>
           <h1
             id="hero-heading"
             className="reveal font-display text-[2.35rem] leading-[1.12] font-semibold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-[4.25rem]"

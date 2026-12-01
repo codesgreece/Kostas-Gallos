@@ -109,6 +109,21 @@ export type Dictionary = {
     phone: string;
     madeBy: string;
     backToTop: string;
+    servicesNav: string;
+    home: string;
+  };
+  faq: {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    items: { question: string; answer: string }[];
+  };
+  servicePage: {
+    breadcrumbHome: string;
+    breadcrumbServices: string;
+    relatedTitle: string;
+    backToServices: string;
+    callCta: string;
   };
 };
 
@@ -116,9 +131,9 @@ const el: Dictionary = {
   site: {
     name: "Κώστας Γάλλος",
     tagline: "Κηπουρική & Συντήρηση Κήπων",
-    title: "Κώστας Γάλλος | Κηπουρική & Συντήρηση Κήπων",
+    title: "Κώστας Γάλλος | Κηπουρική & Συντήρηση Κήπων Ελλάδα",
     description:
-      "Κηπουρική, συντήρηση κήπων, κοπή χόρτων, καθαρισμός οικοπέδων, φυσικός χλοοτάπητας και φροντίδα πρασίνου από τον Κώστα Γάλλο με 20 χρόνια εμπειρίας στην Ελβετία.",
+      "Επαγγελματική κηπουρική στην Ελλάδα: συντήρηση κήπων, κοπή χόρτων, καθαρισμός οικοπέδων, φυσικός χλοοτάπητας και φυτοπροστασία από τον Κώστα Γάλλο — 20+ χρόνια εμπειρίας στην Ελβετία. Καλέστε 694 307 0267.",
     keywords: [
       "Κώστας Γάλλος",
       "κηπουρική",
@@ -128,6 +143,8 @@ const el: Dictionary = {
       "φυσικός χλοοτάπητας",
       "φυτοπροστασία",
       "φροντίδα πρασίνου",
+      "κηπουρός Ελλάδα",
+      "συντήρηση κήπου",
     ],
   },
   a11y: {
@@ -314,6 +331,48 @@ const el: Dictionary = {
     phone: "Τηλέφωνο",
     madeBy: "Φτιάχτηκε από",
     backToTop: "Επιστροφή στην κορυφή",
+    servicesNav: "Υπηρεσίες",
+    home: "Αρχική",
+  },
+  faq: {
+    eyebrow: "Συχνές ερωτήσεις",
+    title: "Απαντήσεις πριν καλέσετε",
+    intro:
+      "Σύντομες απαντήσεις για τις υπηρεσίες κηπουρικής και συντήρησης — χωρίς υπερβολές υποσχέσεις.",
+    items: [
+      {
+        question: "Ποιες υπηρεσίες κηπουρικής αναλαμβάνετε;",
+        answer:
+          "Συντήρηση κήπων, κοπή χόρτων, καθαρισμό οικοπέδων, εγκατάσταση φυσικού χλοοτάπητα, φροντίδα δέντρων και πρασίνου, καθώς και φυτοπροστασία με ψεκασμούς σε συνεργασία με γεωπόνο.",
+      },
+      {
+        question: "Πώς ξεκινάει μια συνεργασία;",
+        answer:
+          "Καλέστε στο 694 307 0267. Μιλάμε για τον χώρο και τις ανάγκες σας, γίνεται εκτίμηση εργασιών και στη συνέχεια αναλαμβάνουμε την εργασία με συνέπεια.",
+      },
+      {
+        question: "Έχετε εμπειρία μόνο στην Ελλάδα;",
+        answer:
+          "Ο Κώστας Γάλλος έχει 20 χρόνια επαγγελματικής εμπειρίας στην Ελβετία στην κηπουρική και τη φροντίδα πρασίνου, και εφαρμόζει την ίδια υπευθυνότητα στην εργασία σήμερα.",
+      },
+      {
+        question: "Τι γίνεται αν ένα φυτό ή δέντρο έχει πρόβλημα;",
+        answer:
+          "Όταν εμφανίζεται ασθένεια ή άλλο πρόβλημα, υπάρχει συνεργασία με γεωπόνο για την κατάλληλη αντιμετώπιση και τους απαραίτητους ψεκασμούς.",
+      },
+      {
+        question: "Η φόρμα επικοινωνίας στο site στέλνει μήνυμα;",
+        answer:
+          "Η φόρμα είναι έτοιμη για σύνδεση με υπηρεσία email. Μέχρι τότε, η άμεση επικοινωνία γίνεται τηλεφωνικά στο 694 307 0267.",
+      },
+    ],
+  },
+  servicePage: {
+    breadcrumbHome: "Αρχική",
+    breadcrumbServices: "Υπηρεσίες",
+    relatedTitle: "Σχετικές υπηρεσίες",
+    backToServices: "Πίσω στις υπηρεσίες",
+    callCta: "Καλέστε για εκτίμηση",
   },
 };
 
@@ -321,9 +380,9 @@ const en: Dictionary = {
   site: {
     name: "Kostas Gallos",
     tagline: "Gardening & Garden Maintenance",
-    title: "Kostas Gallos | Gardening & Garden Maintenance",
+    title: "Kostas Gallos | Gardening & Garden Maintenance in Greece",
     description:
-      "Gardening, garden maintenance, grass cutting, plot clearing, natural lawn installation and green-care services by Kostas Gallos, with 20 years of experience in Switzerland.",
+      "Professional gardening in Greece: garden maintenance, grass cutting, plot clearing, natural lawn installation and plant protection by Kostas Gallos — 20+ years of experience in Switzerland. Call 694 307 0267.",
     keywords: [
       "Kostas Gallos",
       "gardening",
@@ -333,6 +392,7 @@ const en: Dictionary = {
       "natural lawn",
       "plant protection",
       "green care",
+      "gardener Greece",
     ],
   },
   a11y: {
@@ -519,6 +579,48 @@ const en: Dictionary = {
     phone: "Phone",
     madeBy: "Made by",
     backToTop: "Back to top",
+    servicesNav: "Services",
+    home: "Home",
+  },
+  faq: {
+    eyebrow: "FAQ",
+    title: "Answers before you call",
+    intro:
+      "Short answers about gardening and maintenance services — clear and factual.",
+    items: [
+      {
+        question: "Which gardening services do you offer?",
+        answer:
+          "Garden maintenance, grass cutting, plot clearing, natural lawn installation, tree and green care, plus plant protection and spraying in collaboration with an agronomist.",
+      },
+      {
+        question: "How does a job start?",
+        answer:
+          "Call 694 307 0267. We discuss your space and needs, assess the work, then carry it out carefully.",
+      },
+      {
+        question: "Is your experience only in Greece?",
+        answer:
+          "Kostas Gallos has 20 years of professional experience in Switzerland in gardening and green care, and applies the same responsible approach today.",
+      },
+      {
+        question: "What if a plant or tree has a problem?",
+        answer:
+          "When disease or another issue appears, we collaborate with an agronomist for the right treatment and necessary spraying.",
+      },
+      {
+        question: "Does the website contact form send messages?",
+        answer:
+          "The form is ready to connect to an email service. Until then, the fastest contact is by phone at 694 307 0267.",
+      },
+    ],
+  },
+  servicePage: {
+    breadcrumbHome: "Home",
+    breadcrumbServices: "Services",
+    relatedTitle: "Related services",
+    backToServices: "Back to services",
+    callCta: "Call for an assessment",
   },
 };
 
@@ -526,9 +628,9 @@ const de: Dictionary = {
   site: {
     name: "Kostas Gallos",
     tagline: "Gartenpflege & Gartenunterhalt",
-    title: "Kostas Gallos | Gartenpflege & Gartenunterhalt",
+    title: "Kostas Gallos | Gartenpflege & Gartenunterhalt in Griechenland",
     description:
-      "Gartenpflege, Gartenunterhalt, Rasenschnitt, Grundstückspflege, Verlegung von Naturrasen und Grünflächenpflege von Kostas Gallos — mit 20 Jahren Erfahrung in der Schweiz.",
+      "Professionelle Gartenpflege in Griechenland: Gartenunterhalt, Rasenschnitt, Grundstückspflege, Naturrasen und Pflanzenschutz von Kostas Gallos — über 20 Jahre Erfahrung in der Schweiz. Tel. 694 307 0267.",
     keywords: [
       "Kostas Gallos",
       "Gartenpflege",
@@ -538,6 +640,7 @@ const de: Dictionary = {
       "Naturrasen",
       "Pflanzenschutz",
       "Grünflächenpflege",
+      "Gärtner Griechenland",
     ],
   },
   a11y: {
@@ -724,6 +827,48 @@ const de: Dictionary = {
     phone: "Telefon",
     madeBy: "Erstellt von",
     backToTop: "Zurück nach oben",
+    servicesNav: "Leistungen",
+    home: "Start",
+  },
+  faq: {
+    eyebrow: "FAQ",
+    title: "Antworten vor dem Anruf",
+    intro:
+      "Kurze, sachliche Antworten zu Gartenpflege und Unterhalt.",
+    items: [
+      {
+        question: "Welche Leistungen bieten Sie an?",
+        answer:
+          "Gartenunterhalt, Rasenschnitt, Grundstückspflege, Verlegung von Naturrasen, Baumpflege und Grünflächen sowie Pflanzenschutz mit Spritzungen in Zusammenarbeit mit einem Agronomen.",
+      },
+      {
+        question: "Wie beginnt eine Zusammenarbeit?",
+        answer:
+          "Rufen Sie 694 307 0267 an. Wir sprechen über Ihren Raum und Bedarf, schätzen die Arbeiten ein und führen sie anschließend sorgfältig aus.",
+      },
+      {
+        question: "Haben Sie nur Erfahrung in Griechenland?",
+        answer:
+          "Kostas Gallos hat 20 Jahre Berufserfahrung in der Schweiz in Gartenpflege und Grünflächenpflege und arbeitet heute mit derselben Sorgfalt.",
+      },
+      {
+        question: "Was, wenn eine Pflanze oder ein Baum ein Problem hat?",
+        answer:
+          "Bei Krankheit oder anderen Problemen arbeiten wir mit einem Agronomen für die passende Behandlung und notwendige Spritzungen zusammen.",
+      },
+      {
+        question: "Sendet das Kontaktformular Nachrichten?",
+        answer:
+          "Das Formular ist bereit für einen E-Mail-Dienst. Bis dahin erreichen Sie uns am schnellsten telefonisch unter 694 307 0267.",
+      },
+    ],
+  },
+  servicePage: {
+    breadcrumbHome: "Start",
+    breadcrumbServices: "Leistungen",
+    relatedTitle: "Verwandte Leistungen",
+    backToServices: "Zurück zu den Leistungen",
+    callCta: "Jetzt anrufen",
   },
 };
 

@@ -1,8 +1,10 @@
+import Link from "next/link";
 import { Phone } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
 import { SITE } from "@/lib/constants";
 import { getDictionary } from "@/i18n/dictionaries";
 import type { Locale } from "@/i18n/config";
+import { getAllServiceContent } from "@/lib/services-content";
 
 type FooterProps = {
   locale: Locale;
@@ -10,13 +12,14 @@ type FooterProps = {
 
 export default function Footer({ locale }: FooterProps) {
   const dict = getDictionary(locale);
+  const services = getAllServiceContent(locale);
 
   return (
     <footer className="border-t border-green-deep/10 bg-green-deep pb-20 text-white md:pb-0">
       <div className="container-narrow px-5 py-12 md:py-14">
         <div className="flex flex-col items-center gap-8 text-center">
           <div className="flex flex-col items-center">
-            <a href="#top" className="focus-ring inline-flex rounded-full">
+            <a href={`/${locale}#top`} className="focus-ring inline-flex rounded-full">
               <BrandLogo
                 alt={dict.site.name}
                 className="h-24 w-24 shadow-[0_10px_30px_rgba(0,0,0,0.25)] md:h-28 md:w-28"
@@ -31,6 +34,32 @@ export default function Footer({ locale }: FooterProps) {
               {dict.footer.servicesLine}
             </p>
           </div>
+
+          <nav aria-label={dict.footer.servicesNav} className="w-full max-w-3xl">
+            <p className="mb-3 text-sm font-semibold tracking-wide text-white/70">
+              {dict.footer.servicesNav}
+            </p>
+            <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-white/80">
+              <li>
+                <Link
+                  href={`/${locale}`}
+                  className="focus-ring rounded-md hover:text-white"
+                >
+                  {dict.footer.home}
+                </Link>
+              </li>
+              {services.map((service) => (
+                <li key={service.slug}>
+                  <Link
+                    href={`/${locale}/ypiresies/${service.slug}`}
+                    className="focus-ring rounded-md hover:text-white"
+                  >
+                    {service.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           <div>
             <p className="text-sm text-white/60">{dict.footer.phone}</p>
@@ -59,7 +88,7 @@ export default function Footer({ locale }: FooterProps) {
               </a>
             </p>
           </div>
-          <a href="#top" className="focus-ring rounded-md hover:text-white">
+          <a href={`/${locale}#top`} className="focus-ring rounded-md hover:text-white">
             {dict.footer.backToTop}
           </a>
         </div>

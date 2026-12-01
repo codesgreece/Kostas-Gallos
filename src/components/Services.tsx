@@ -1,9 +1,16 @@
 import ServiceCard from "@/components/ServiceCard";
 import { getDictionary } from "@/i18n/dictionaries";
 import type { Locale } from "@/i18n/config";
+import { isServiceSlug } from "@/lib/seo";
 
 type ServicesProps = {
   locale: Locale;
+};
+
+const LEARN_MORE: Record<Locale, string> = {
+  el: "Μάθετε περισσότερα",
+  en: "Learn more",
+  de: "Mehr erfahren",
 };
 
 export default function Services({ locale }: ServicesProps) {
@@ -32,14 +39,19 @@ export default function Services({ locale }: ServicesProps) {
         </div>
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {dict.services.items.map((service) => (
-            <ServiceCard
-              key={service.id}
-              title={service.title}
-              description={service.description}
-              icon={service.icon}
-            />
-          ))}
+          {dict.services.items.map((service) => {
+            if (!isServiceSlug(service.id)) return null;
+            return (
+              <ServiceCard
+                key={service.id}
+                title={service.title}
+                description={service.description}
+                icon={service.icon}
+                href={`/${locale}/ypiresies/${service.id}`}
+                learnMore={LEARN_MORE[locale]}
+              />
+            );
+          })}
         </div>
       </div>
     </section>

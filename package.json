@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seo:audit": "node scripts/seo/audit.mjs",
+    "seo:alts": "node scripts/seo/check-alts.mjs",
+    "seo:metadata": "node scripts/seo/check-metadata.mjs",
+    "seo:check": "npm run seo:alts && npm run seo:metadata && npm run seo:audit"
   },
   "dependencies": {
     "@vercel/blob": "^2.8.1",

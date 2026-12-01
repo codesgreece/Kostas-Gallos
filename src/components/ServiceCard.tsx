@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   Home,
   Leaf,
@@ -7,7 +8,6 @@ import {
   TreeDeciduous,
   type LucideIcon,
 } from "lucide-react";
-
 const ICONS: Record<string, LucideIcon> = {
   sprout: Sprout,
   scissors: Scissors,
@@ -21,12 +21,16 @@ type ServiceCardProps = {
   title: string;
   description: string;
   icon: keyof typeof ICONS;
+  href: string;
+  learnMore: string;
 };
 
 export default function ServiceCard({
   title,
   description,
   icon,
+  href,
+  learnMore,
 }: ServiceCardProps) {
   const Icon = ICONS[icon];
 
@@ -36,11 +40,19 @@ export default function ServiceCard({
         <Icon className="size-6" aria-hidden />
       </div>
       <h3 className="font-display text-xl font-semibold text-green-deep">
-        {title}
+        <Link href={href} className="focus-ring rounded-sm hover:underline">
+          {title}
+        </Link>
       </h3>
       <p className="mt-3 flex-1 text-[0.95rem] leading-relaxed text-muted">
         {description}
       </p>
+      <Link
+        href={href}
+        className="focus-ring mt-5 inline-flex text-sm font-semibold text-green-deep underline-offset-4 hover:underline"
+      >
+        {learnMore}
+      </Link>
     </article>
   );
 }
