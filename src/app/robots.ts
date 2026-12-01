@@ -2,12 +2,17 @@ import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/constants";
 
 export default function robots(): MetadataRoute.Robots {
+  const host = SITE.url.replace(/\/$/, "");
+
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-    },
-    sitemap: `${SITE.url}/sitemap.xml`,
-    host: SITE.url,
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: ["/admin", "/admin/", "/api/", "/api"],
+      },
+    ],
+    sitemap: `${host}/sitemap.xml`,
+    host,
   };
 }

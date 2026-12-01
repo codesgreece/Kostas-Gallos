@@ -40,7 +40,8 @@ export function proxy(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname =
       pathname === "/" ? `/${locale}` : `/${locale}${pathname}`;
-    const response = NextResponse.redirect(url);
+    // Permanent redirect for crawlable locale URLs (avoid temporary 307)
+    const response = NextResponse.redirect(url, 308);
     response.cookies.set("NEXT_LOCALE", locale, {
       path: "/",
       maxAge: 60 * 60 * 24 * 365,

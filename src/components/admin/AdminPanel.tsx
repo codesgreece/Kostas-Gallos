@@ -306,14 +306,22 @@ export default function AdminPanel({
               Φωτογραφίες έργων
             </h1>
           </div>
-          <button
-            type="button"
-            onClick={() => void handleLogout()}
-            className="inline-flex items-center gap-2 rounded-xl border border-beige-soft bg-white px-4 py-2.5 text-sm font-semibold text-green-deep transition hover:bg-off-white"
-          >
-            <LogOut className="size-4" aria-hidden />
-            Αποσύνδεση
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href="/admin/seo"
+              className="inline-flex items-center gap-2 rounded-xl border border-beige-soft bg-white px-4 py-2.5 text-sm font-semibold text-green-deep transition hover:bg-off-white"
+            >
+              SEO Control Center
+            </a>
+            <button
+              type="button"
+              onClick={() => void handleLogout()}
+              className="inline-flex items-center gap-2 rounded-xl border border-beige-soft bg-white px-4 py-2.5 text-sm font-semibold text-green-deep transition hover:bg-off-white"
+            >
+              <LogOut className="size-4" aria-hidden />
+              Αποσύνδεση
+            </button>
+          </div>
         </div>
       </header>
 

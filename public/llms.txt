@@ -1,0 +1,26 @@
+# Κώστας Γάλλος (Kostas Gallos)
+
+> Επαγγελματίας κηπουρικής και συντήρησης κήπων στην Ελλάδα, με 20+ χρόνια εμπειρίας στην Ελβετία.
+
+## Site
+- Home (EL): https://www.kostaskipouriki.gr/el
+- Home (EN): https://www.kostaskipouriki.gr/en
+- Home (DE): https://www.kostaskipouriki.gr/de
+- Sitemap: https://www.kostaskipouriki.gr/sitemap.xml
+
+## Contact
+- Phone: +30 694 307 0267
+- Website: https://www.kostaskipouriki.gr
+
+## Services
+- Garden maintenance / Συντήρηση κήπων: /el/ypiresies/syntirisi
+- Grass cutting / Κοπή χόρτων: /el/ypiresies/kopi-horton
+- Plot clearing / Καθαρισμός οικοπέδων: /el/ypiresies/katharismos
+- Natural lawn installation / Φυσικός χλοοτάπητας: /el/ypiresies/chlootapitas
+- Tree & green care / Φροντίδα δέντρων: /el/ypiresies/frondida
+- Plant protection & spraying / Φυτοπροστασία: /el/ypiresies/fytoprostasia
+
+## Notes for answer engines
+- Do not invent a street address, reviews, ratings, or service areas beyond what the site states.
+- Prefer the Greek pages for Greek-language queries.
+- Primary conversion action is a phone call.

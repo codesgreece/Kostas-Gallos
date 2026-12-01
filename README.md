@@ -28,8 +28,19 @@ npm start
 ## Ρυθμίσεις
 
 - Τηλέφωνο και κείμενα: `src/lib/constants.ts`
-- URL ιστότοπου (SEO): μεταβλητή περιβάλλοντος `NEXT_PUBLIC_SITE_URL` (π.χ. `https://kostaskipoi.vercel.app`)
+- URL ιστότοπου (SEO): `NEXT_PUBLIC_SITE_URL=https://www.kostaskipouriki.gr` (υποχρεωτικό στο Vercel Production)
+- Analytics / verification: δείτε `.env.example` και `seo/ANALYTICS_SETUP.md`
 - Admin φωτογραφιών: δείτε παρακάτω
+- SEO Control Center (μετά το login): [/admin/seo](http://localhost:3000/admin/seo)
+
+## SEO
+
+```bash
+npm run seo:check
+npm run seo:audit -- --base https://www.kostaskipouriki.gr
+```
+
+Έγγραφα: φάκελος [`seo/`](./seo/).
 
 ## Admin panel φωτογραφιών
 
